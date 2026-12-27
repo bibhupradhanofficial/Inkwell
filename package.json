@@ -13,10 +13,13 @@
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.121.0",
+    "@tiptap/html": "^3.35.3",
     "@tiptap/pm": "^3.35.3",
     "@tiptap/react": "^3.35.3",
     "@tiptap/starter-kit": "^3.35.3",
     "lucide-react": "^1.96.0",
+    "mammoth": "^1.13.1",
+    "marked": "^18.4.4",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",

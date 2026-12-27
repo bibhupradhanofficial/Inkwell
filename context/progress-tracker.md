@@ -1,6 +1,6 @@
 # Progress tracker
 
-**Status:** In progress · **Time used:** 1.0 h of 6 h · **Current task:** 3.3
+**Status:** In progress · **Time used:** 1.25 h of 6 h · **Current task:** 4.3
 **Live URL:** — · **Repository:** —
 
 Mark `[x]` only after the check in `ai-workflow-rules.md`.
@@ -66,10 +66,11 @@ Mark `[x]` only after the check in `ai-workflow-rules.md`.
 | 1.4 | Antigravity | Built `lib/supabase/{client,server,proxy}.ts`, `proxy.ts`, `/login` with demo fill buttons, `/documents` shell with sign out | Added `!.env.example` exception to `.gitignore` so `.env.example` stays committed | `npm run typecheck`, `npm run lint`, `npm run build`; login verified locally by Bibhu |
 | 2.1–2.5 | Antigravity | Implemented `/api/documents` and `/api/documents/[id]` with Zod + 409 conflict logic, dashboard tabs/states, Tiptap v3 editor + sticky toolbar (`useEditorState`, `immediatelyRender: false`), inline rename, serialized 1s autosave/Retry/conflict banner, and owner delete dialog | None | `npm run typecheck`, `npm run lint`, `npm run build`, signed-out `GET /api/documents` -> `401` JSON, signed-out `/documents` -> `307 /login`. **Browser UI checks (2.6) not yet run** (Chrome DevTools remote debugging unavailable). |
 | 3.1–3.2 | Antigravity | Implemented `GET/POST /api/documents/[id]/shares` and `DELETE /api/documents/[id]/shares/[userId]` (`USER_NOT_FOUND`, self-share `400`, `ALREADY_SHARED`, owner-only `403`, missing/no-access `404`), owner-only `ShareDialog` with loading/empty/error/remove states, and re-ran `npm run seed` twice after `0001_init.sql` | Fixed `ShareDialog` mount reset so React 19 lint rule `set-state-in-effect` passes cleanly; added `Leave without saving?` confirm on Back when save fails (e.g. after access removal) | `npm run typecheck`, `npm run lint`, `npm run build`, `npm run seed` (2x), and 13 multi-user HTTP/SSR checks across Alice, Bob, and Carol (`201`, `404`, `400`, `409`, `403`, `204`, post-removal `404`). **Two-browser-profile UI check (3.3) not yet run.** |
+| 4.1–4.3 | Antigravity | Implemented `lib/import/parse-file.ts` (lazy `marked`, `mammoth`, `@tiptap/html` `generateJSON`, direct `.txt` paragraphs, `<script>`/`<style>`/`<iframe>` stripping, 2 MB & 1 MB limits, 120-char title trim) and `ImportDialog` lazy-loaded via `next/dynamic` from dashboard | None | `npm run typecheck`, `npm run lint`, `npm run build`, sample `.txt`/`.md`/`.docx`/empty/corrupt `.docx`/`.pdf`/`>2 MB`/`<script>` checks + `POST /api/documents` passed in Node. **Browser UI import + `DOMParser` `generateJSON` not yet exercised in Chrome.** |
 
 ## Blockers and known issues
-- Browser UI verification for **2.6** (formatting persistence on refresh, 30 s continuous typing, two-tab conflict, offline Retry) and **3.3** (two browser profiles sharing/editing/removal UI) has **not** been run in Chrome yet because Chrome DevTools remote debugging (`DevToolsActivePort`) was unavailable earlier. (All API/SSR multi-user checks passed via real `@supabase/ssr` sessions.)
+- Browser UI verification for **2.6**, **3.3**, and **4.1–4.3** (`generateJSON` with browser `DOMParser` inside `ImportDialog`) has **not** been run in Chrome yet because Chrome DevTools remote debugging (`DevToolsActivePort`) was unavailable earlier.
 - Task 1.5 live Vercel URL not yet recorded.
 
 ## Session handoff
-Last done: 3.1 verified, 3.2 implemented and built · Next step: verify 2.6 & 3.3 in two browser profiles, or proceed to Phase 4 import
+Last done: 4.1–4.3 implemented, built, and verified in Node · Next step: Phase 5 quality (`tests/access.test.ts`, accessibility/loading checks, CI/keep-alive workflows) and browser verification

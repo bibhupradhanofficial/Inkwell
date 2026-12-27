@@ -1,12 +1,21 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FileText, Plus, RefreshCw, Trash2 } from "lucide-react";
+import { FileText, Plus, RefreshCw, Trash2, Upload } from "lucide-react";
 import { RoleBadge } from "@/components/ui/role-badge";
 import { ConfirmDeleteDialog } from "@/components/ui/confirm-delete-dialog";
 import type { ApiErrorResponse, DocumentListItem } from "@/lib/types";
+
+const ImportDialog = dynamic(
+  () =>
+    import("@/components/documents/import-dialog").then(
+      (mod) => mod.ImportDialog
+    ),
+  { ssr: false }
+);
 
 type TabKey = "owned" | "shared";
 
@@ -50,6 +59,7 @@ export function DocumentsDashboard() {
   const [deleteTarget, setDeleteTarget] = useState<DocumentListItem | null>(
     null
   );
+  const [importDialogOpen, setImportDialogOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
 
@@ -182,19 +192,34 @@ export function DocumentsDashboard() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-2xl font-semibold leading-8 text-ink">Documents</h1>
 
-        <button
-          type="button"
-          onClick={handleCreateDocument}
-          disabled={isCreating}
-          className="inline-flex h-10 items-center gap-2 rounded-control bg-primary px-4 text-sm font-medium text-surface transition-colors duration-150 hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          <Plus
-            className="h-[18px] w-[18px]"
-            strokeWidth={1.75}
-            aria-hidden="true"
-          />
-          <span>{isCreating ? "Creating…" : "New document"}</span>
-        </button>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setImportDialogOpen(true)}
+            className="inline-flex h-10 items-center gap-2 rounded-control border border-control-border bg-surface px-4 text-sm font-medium text-ink transition-colors duration-150 hover:bg-canvas"
+          >
+            <Upload
+              className="h-[18px] w-[18px]"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+            <span>Import file</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleCreateDocument}
+            disabled={isCreating}
+            className="inline-flex h-10 items-center gap-2 rounded-control bg-primary px-4 text-sm font-medium text-surface transition-colors duration-150 hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            <Plus
+              className="h-[18px] w-[18px]"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+            <span>{isCreating ? "Creating…" : "New document"}</span>
+          </button>
+        </div>
       </div>
 
       {actionError ? (
@@ -357,6 +382,13 @@ export function DocumentsDashboard() {
         }}
         onConfirm={() => void handleConfirmDelete()}
       />
+
+      {importDialogOpen ? (
+        <ImportDialog
+          isOpen={importDialogOpen}
+          onClose={() => setImportDialogOpen(false)}
+        />
+      ) : null}
     </main>
   );
 }

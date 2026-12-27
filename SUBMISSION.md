@@ -29,21 +29,20 @@ All tracked source and documentation files (excluding `.env`, `.env.local`, `nod
 - **Auth & session protection:** Email/password sign-in, three seeded accounts (`alice@inkwell.test`, `bob@inkwell.test`, `carol@inkwell.test`), demo-fill buttons, sign out, `proxy.ts` page redirects, and JSON `401` responses on API routes (verified locally).
 - **Documents & conflict-safe API:** List owned/shared documents, create, read, version-checked `PATCH` (`409 VERSION_CONFLICT` on stale saves), and owner-only `DELETE` (`403` for collaborators, `404` for unauthorized users).
 - **Access control (RLS):** Verified by `tests/access.test.ts` (publishable key only) and multi-user HTTP checks across Alice, Bob, and Carol.
-- **Sharing API & UI:** Share by email (`USER_NOT_FOUND`, self-share `400`, `ALREADY_SHARED`), list shares, remove access, and owner-only `ShareDialog`.
+- **Sharing API & UI:** Share by email (`USER_NOT_FOUND`, self-share `400`, `ALREADY_SHARED`) with `Editor` or `Viewer` role choice, list shares, remove access, owner-only `ShareDialog`, and read-only viewer editor (no toolbar, rename, or save).
 - **Import & Editor code:** Built and passing `lint`, `typecheck`, and `build`; `.txt`/`.md`/`.docx` parsing, sanitization, and limits verified in Node.
 - **CI & keep-alive:** GitHub Actions workflows for `lint`/`typecheck`/`build` and daily `heartbeat` query (verified `200`).
 
 ## What is incomplete or unverified
 
-- **Browser UI walkthroughs:** Interactive Chrome checks for formatting persistence across refresh (`2.6`), 30-second typing, two-tab conflict UI, offline Retry UI, two-profile sharing UI (`3.3`), browser-DOM `generateJSON` via `ImportDialog` (`4.x`), and live keyboard audit (`5.2`) remain to be run in Chrome.
+- **Browser UI walkthroughs:** Interactive Chrome checks for formatting persistence across refresh (`2.6`), 30-second typing, two-tab conflict UI, offline Retry UI, two-profile sharing UI (`3.3`), browser-DOM `generateJSON` via `ImportDialog` (`4.x`), live keyboard audit (`5.2`), and read-only viewer UI (`P1`) remain to be run in Chrome.
 - **Phase 7 deliverables:** Final `LIVE_URL.txt`, `VIDEO_URL.txt` walkthrough recording, and clean Google Drive export folder.
-- **P1 Viewer role UI:** Database and editor read-only support exist, but the Share dialog does not expose a role picker.
 
 ## Next 2–4 hours
 
 1. Run the two-browser-profile checklist on the live Vercel URL and record the 3–5 minute walkthrough video.
-2. Add Playwright E2E tests covering editor formatting, 2-tab conflicts, and browser file import.
-3. Expose the P1 Viewer role selector in `ShareDialog`.
+2. Add Playwright E2E tests covering editor formatting, 2-tab conflicts, viewer mode, and browser file import.
+3. Add inline role switching (`PATCH /api/documents/[id]/shares/[userId]`) in `ShareDialog` instead of remove + re-add.
 4. Add unit tests for `lib/import/parse-file.ts` and `lib/validation.ts`, and add document search/sorting on `/documents`.
 
 ## Walkthrough video outline (3–5 minutes)

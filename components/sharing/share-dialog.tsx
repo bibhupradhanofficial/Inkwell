@@ -28,6 +28,7 @@ export function ShareDialog({
   const [loadError, setLoadError] = useState<string | null>(null);
 
   const [email, setEmail] = useState("");
+  const [role, setRole] = useState<"editor" | "viewer">("editor");
   const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -133,7 +134,7 @@ export function ShareDialog({
       const response = await fetch(`/api/documents/${documentId}/shares`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: trimmed }),
+        body: JSON.stringify({ email: trimmed, role }),
       });
 
       if (response.status === 401) {
@@ -154,6 +155,7 @@ export function ShareDialog({
       const data = (await response.json()) as { share: ShareListItem };
       setShares((prev) => [...prev, data.share]);
       setEmail("");
+      setRole("editor");
       setIsSubmitting(false);
     } catch {
       setFormError("Couldn't share document. Check your connection.");
@@ -227,7 +229,8 @@ export function ShareDialog({
               Share &ldquo;{documentTitle}&rdquo;
             </h2>
             <p className="mt-1 text-xs text-muted">
-              People added here can edit and rename this document.
+              Editors can edit and rename. Viewers can read only. To change a
+              role, remove and share again.
             </p>
           </div>
           <button
@@ -241,14 +244,14 @@ export function ShareDialog({
           </button>
         </div>
 
-        <form onSubmit={handleShareSubmit} noValidate className="mt-5">
-          <label
-            htmlFor="share-email"
-            className="mb-1.5 block text-sm font-medium text-ink"
-          >
-            Email
-          </label>
-          <div className="flex items-center gap-2">
+        <form onSubmit={handleShareSubmit} noValidate className="mt-5 space-y-3">
+          <div>
+            <label
+              htmlFor="share-email"
+              className="mb-1.5 block text-sm font-medium text-ink"
+            >
+              Email
+            </label>
             <input
               ref={emailInputRef}
               id="share-email"
@@ -265,8 +268,32 @@ export function ShareDialog({
               aria-invalid={formError ? "true" : "false"}
               aria-describedby={formError ? "share-email-error" : undefined}
               placeholder="bob@inkwell.test"
-              className="h-10 min-w-0 flex-1 rounded-control border border-control-border bg-surface px-3 text-sm text-ink placeholder:text-muted/70"
+              className="h-10 w-full rounded-control border border-control-border bg-surface px-3 text-sm text-ink placeholder:text-muted/70"
             />
+          </div>
+
+          <div className="flex items-end gap-2">
+            <div className="flex-1">
+              <label
+                htmlFor="share-role"
+                className="mb-1.5 block text-sm font-medium text-ink"
+              >
+                Role
+              </label>
+              <select
+                id="share-role"
+                name="role"
+                value={role}
+                disabled={isSubmitting}
+                onChange={(e) =>
+                  setRole(e.target.value === "viewer" ? "viewer" : "editor")
+                }
+                className="h-10 w-full rounded-control border border-control-border bg-surface px-3 text-sm text-ink"
+              >
+                <option value="editor">Editor</option>
+                <option value="viewer">Viewer</option>
+              </select>
+            </div>
             <button
               type="submit"
               disabled={isSubmitting}
@@ -279,7 +306,7 @@ export function ShareDialog({
             <p
               id="share-email-error"
               role="alert"
-              className="mt-1.5 text-xs font-medium text-danger"
+              className="text-xs font-medium text-danger"
             >
               {formError}
             </p>

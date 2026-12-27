@@ -68,6 +68,7 @@ describe("RLS document access control", () => {
   let bob: SignedInActor;
   let carol: SignedInActor;
   let createdDocId: string | null = null;
+  let viewerDocId: string | null = null;
 
   beforeAll(async () => {
     const supabaseUrl = getRequiredEnv("NEXT_PUBLIC_SUPABASE_URL");
@@ -84,6 +85,9 @@ describe("RLS document access control", () => {
   afterAll(async () => {
     if (createdDocId && alice) {
       await alice.client.from("documents").delete().eq("id", createdDocId);
+    }
+    if (viewerDocId && alice) {
+      await alice.client.from("documents").delete().eq("id", viewerDocId);
     }
   });
 
@@ -222,5 +226,94 @@ describe("RLS document access control", () => {
     expect(aliceDelete.error).toBeNull();
     expect(aliceDelete.data).toHaveLength(1);
     createdDocId = null;
+  });
+
+  it("allows a viewer to read but blocks updates, delete, and re-sharing via RLS", async () => {
+    const initialTitle = "Viewer RLS Test Document";
+    const { data: created, error: createError } = await alice.client
+      .from("documents")
+      .insert({
+        owner_id: alice.userId,
+        title: initialTitle,
+        content: {
+          type: "doc",
+          content: [{ type: "paragraph", content: [{ type: "text", text: "Read only content" }] }],
+        },
+      })
+      .select("id, title, version")
+      .single();
+
+    expect(createError).toBeNull();
+    expect(created).not.toBeNull();
+    viewerDocId = created!.id;
+
+    // 1. Alice shares the document with Bob as a viewer.
+    const { error: shareError } = await alice.client
+      .from("document_shares")
+      .insert({
+        document_id: viewerDocId,
+        user_id: bob.userId,
+        role: "viewer",
+      });
+    expect(shareError).toBeNull();
+
+    // 2. Bob (viewer) can read the document.
+    const bobRead = await bob.client
+      .from("documents")
+      .select("id, title, version")
+      .eq("id", viewerDocId)
+      .single();
+    expect(bobRead.error).toBeNull();
+    expect(bobRead.data?.title).toBe(initialTitle);
+
+    // 3. Bob (viewer) cannot update the document; re-reading confirms data is unchanged.
+    const bobUpdate = await bob.client
+      .from("documents")
+      .update({ title: "Viewer Unauthorized Edit" })
+      .eq("id", viewerDocId)
+      .select("id, title");
+    expect(bobUpdate.data ?? []).toHaveLength(0);
+
+    const aliceReRead = await alice.client
+      .from("documents")
+      .select("title, version")
+      .eq("id", viewerDocId)
+      .single();
+    expect(aliceReRead.error).toBeNull();
+    expect(aliceReRead.data?.title).toBe(initialTitle);
+    expect(aliceReRead.data?.version).toBe(1);
+
+    // 4. Bob (viewer) cannot delete or re-share; Carol still sees nothing.
+    const bobDelete = await bob.client
+      .from("documents")
+      .delete()
+      .eq("id", viewerDocId)
+      .select("id");
+    expect(bobDelete.data ?? []).toHaveLength(0);
+
+    const bobReshare = await bob.client.from("document_shares").insert({
+      document_id: viewerDocId,
+      user_id: carol.userId,
+      role: "viewer",
+    });
+    expect(bobReshare.error).not.toBeNull();
+
+    const carolRead = await carol.client
+      .from("documents")
+      .select("id")
+      .eq("id", viewerDocId)
+      .maybeSingle();
+    expect(carolRead.error).toBeNull();
+    expect(carolRead.data).toBeNull();
+
+    // 5. Alice cleans up her document.
+    const aliceDelete = await alice.client
+      .from("documents")
+      .delete()
+      .eq("id", viewerDocId)
+      .select("id");
+    expect(aliceDelete.error).toBeNull();
+    expect(aliceDelete.data).toHaveLength(1);
+    viewerDocId = null;
   });
 });

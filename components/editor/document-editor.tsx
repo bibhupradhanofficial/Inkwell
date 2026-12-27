@@ -254,6 +254,10 @@ export function DocumentEditor({
 
   // Warn before browser tab close / reload when unsaved changes exist.
   useEffect(() => {
+    if (!canEdit) {
+      return;
+    }
+
     function handleBeforeUnload(event: BeforeUnloadEvent) {
       const hasPending =
         dirtyTitleRef.current ||
@@ -269,14 +273,18 @@ export function DocumentEditor({
 
     window.addEventListener("beforeunload", handleBeforeUnload);
     return () => window.removeEventListener("beforeunload", handleBeforeUnload);
-  }, [saveStatus]);
+  }, [canEdit, saveStatus]);
 
   // Ctrl/Cmd+S manual save shortcut.
   useEffect(() => {
+    if (!canEdit) {
+      return;
+    }
+
     function handleKeyDown(event: KeyboardEvent) {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
         event.preventDefault();
-        if (canEdit && !conflictRef.current) {
+        if (!conflictRef.current) {
           void runSaveLoop();
         }
       }
@@ -420,48 +428,57 @@ export function DocumentEditor({
               <span>{isNavigatingAway ? "Saving…" : "Back"}</span>
             </button>
 
-            <input
-              type="text"
-              value={title}
-              readOnly={!canEdit}
-              maxLength={MAX_TITLE_LENGTH}
-              aria-label="Document title"
-              placeholder="Untitled document"
-              onChange={(e) => handleTitleChange(e.target.value)}
-              onBlur={commitNormalizedTitle}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  e.preventDefault();
-                  e.currentTarget.blur();
-                }
-              }}
-              className="h-9 min-w-[110px] flex-1 max-w-xs rounded-control border border-transparent bg-transparent px-2 text-sm font-medium text-ink transition-colors duration-150 hover:border-border focus:border-control-border focus:bg-surface"
-            />
+            {canEdit ? (
+              <input
+                type="text"
+                value={title}
+                maxLength={MAX_TITLE_LENGTH}
+                aria-label="Document title"
+                placeholder="Untitled document"
+                onChange={(e) => handleTitleChange(e.target.value)}
+                onBlur={commitNormalizedTitle}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    e.currentTarget.blur();
+                  }
+                }}
+                className="h-9 min-w-[110px] flex-1 max-w-xs rounded-control border border-transparent bg-transparent px-2 text-sm font-medium text-ink transition-colors duration-150 hover:border-border focus:border-control-border focus:bg-surface"
+              />
+            ) : (
+              <h1 className="min-w-0 flex-1 max-w-xs truncate px-2 text-sm font-medium text-ink">
+                {title}
+              </h1>
+            )}
           </div>
 
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-            <div
-              aria-live="polite"
-              className="flex items-center gap-2 text-xs font-medium"
-            >
-              {saveStatus === "saving" ? (
-                <span className="inline-flex items-center gap-1 text-muted">
-                  <Loader2
-                    className="h-3.5 w-3.5 animate-spin"
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                  />
-                  <span>Saving…</span>
-                </span>
-              ) : saveStatus === "unsaved" ? (
-                <span className="text-muted">Unsaved changes</span>
-              ) : saveStatus === "saved" ? (
-                <span className="inline-flex items-center gap-1 text-success">
-                  <Check className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
-                  <span>Saved</span>
-                </span>
-              ) : null}
-            </div>
+            {canEdit ? (
+              <div
+                aria-live="polite"
+                className="flex items-center gap-2 text-xs font-medium"
+              >
+                {saveStatus === "saving" ? (
+                  <span className="inline-flex items-center gap-1 text-muted">
+                    <Loader2
+                      className="h-3.5 w-3.5 animate-spin"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span>Saving…</span>
+                  </span>
+                ) : saveStatus === "unsaved" ? (
+                  <span className="text-muted">Unsaved changes</span>
+                ) : saveStatus === "saved" ? (
+                  <span className="inline-flex items-center gap-1 text-success">
+                    <Check className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+                    <span>Saved</span>
+                  </span>
+                ) : null}
+              </div>
+            ) : (
+              <span className="text-xs font-medium text-muted">Read only</span>
+            )}
 
             <RoleBadge role={initialDocument.role} />
 
@@ -577,7 +594,11 @@ export function DocumentEditor({
               editor.commands.focus();
             }
           }}
-          className="mx-auto min-h-[720px] max-w-[760px] cursor-text rounded-card border border-border bg-surface px-5 py-8 sm:p-16"
+          className={
+            canEdit
+              ? "mx-auto min-h-[720px] max-w-[760px] cursor-text rounded-card border border-border bg-surface px-5 py-8 sm:p-16"
+              : "mx-auto min-h-[720px] max-w-[760px] cursor-default rounded-card border border-border bg-surface px-5 py-8 sm:p-16"
+          }
         >
           <EditorContent editor={editor} />
         </div>

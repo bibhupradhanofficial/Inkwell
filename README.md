@@ -99,5 +99,5 @@ npm run build
 
 - **No real-time co-editing or live cursors:** Concurrent edits use optimistic `version` locking (`409 VERSION_CONFLICT`), stopping autosave and preserving on-screen text so you can copy before reloading.
 - **Out of scope:** Comments, version history, public share links, email invites, folders, search, images, tables, dark mode, offline sync, and mobile editing polish.
-- **P1 viewer role:** The database schema supports `viewer` and the editor hides the toolbar for viewers, while the Share dialog currently adds collaborators as `editor` only.
+- **P1 viewer role:** `ShareDialog` lets owners add collaborators as `Editor` or `Viewer`. Viewers see a read-only document with no toolbar, rename, or save controls; changing an existing collaborator's role requires removing and re-adding them.
 - **Supabase Free inactivity:** Supabase may pause inactive Free projects after ~7 days; [`.github/workflows/keepalive.yml`](./.github/workflows/keepalive.yml) runs a daily `heartbeat` query using the publishable key to reduce pausing risk.

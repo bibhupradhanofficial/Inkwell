@@ -1,6 +1,6 @@
 # Progress tracker
 
-**Status:** In progress · **Time used:** 1.5 h of 6 h · **Current task:** 5.2 (browser check) / Phase 6
+**Status:** In progress · **Time used:** 2.0 h of 6 h · **Current task:** P1 Viewer role (browser check) / Phase 7
 **Live URL:** — · **Repository:** —
 
 Mark `[x]` only after the check in `ai-workflow-rules.md`.
@@ -36,10 +36,10 @@ Mark `[x]` only after the check in `ai-workflow-rules.md`.
 - [x] 5.3 CI (lint, typecheck, build) and keep-alive workflow
 
 ## Phase 6: documentation (60 min)
-- [ ] 6.1 `README.md`
-- [ ] 6.2 `ARCHITECTURE.md`
-- [ ] 6.3 `AI_WORKFLOW.md`
-- [ ] 6.4 `SUBMISSION.md` (working, incomplete, next 2–4 hours), `LIVE_URL.txt`, screenshots
+- [x] 6.1 `README.md`
+- [x] 6.2 `ARCHITECTURE.md`
+- [x] 6.3 `AI_WORKFLOW.md`
+- [x] 6.4 `SUBMISSION.md` (working, incomplete, next 2–4 hours), `LIVE_URL.txt`, screenshots
 
 ## Phase 7: submission (45 min)
 - [ ] 7.1 Live check in two browser profiles
@@ -68,10 +68,12 @@ Mark `[x]` only after the check in `ai-workflow-rules.md`.
 | 3.1–3.2 | Antigravity | Implemented `GET/POST /api/documents/[id]/shares` and `DELETE /api/documents/[id]/shares/[userId]` (`USER_NOT_FOUND`, self-share `400`, `ALREADY_SHARED`, owner-only `403`, missing/no-access `404`), owner-only `ShareDialog` with loading/empty/error/remove states, and re-ran `npm run seed` twice after `0001_init.sql` | Fixed `ShareDialog` mount reset so React 19 lint rule `set-state-in-effect` passes cleanly; added `Leave without saving?` confirm on Back when save fails (e.g. after access removal) | `npm run typecheck`, `npm run lint`, `npm run build`, `npm run seed` (2x), and 13 multi-user HTTP/SSR checks across Alice, Bob, and Carol (`201`, `404`, `400`, `409`, `403`, `204`, post-removal `404`). **Two-browser-profile UI check (3.3) not yet run.** |
 | 4.1–4.3 | Antigravity | Implemented `lib/import/parse-file.ts` (lazy `marked`, `mammoth`, `@tiptap/html` `generateJSON`, direct `.txt` paragraphs, `<script>`/`<style>`/`<iframe>` stripping, 2 MB & 1 MB limits, 120-char title trim) and `ImportDialog` lazy-loaded via `next/dynamic` from dashboard | None | `npm run typecheck`, `npm run lint`, `npm run build`, sample `.txt`/`.md`/`.docx`/empty/corrupt `.docx`/`.pdf`/`>2 MB`/`<script>` checks + `POST /api/documents` passed in Node. **Browser UI import + `DOMParser` `generateJSON` not yet exercised in Chrome.** |
 | 5.1–5.3 | Antigravity | Added `tests/access.test.ts` (Vitest + publishable key), audited UI states/keyboard/narrow screens (added tablist arrow keys, style menu arrow/Escape focus return, narrow-screen editor header wrap + visible RoleBadge), and created `.github/workflows/{ci,keepalive}.yml` | Used Node 23 built-in `process.loadEnvFile` to load `.env`/`.env.local` in `tests/access.test.ts` without adding `dotenv` | `npm test` passed (`1 passed`); proved failure detection by breaking `bobReadBefore.data` assertion (`AssertionError`) then restoring; heartbeat REST query returned HTTP `200` `[{"id":1}]`; `npm run lint`, `npm run typecheck`, `npm run build` all exited `0`. |
+| 6.1–6.4 | Antigravity | Wrote `README.md`, `ARCHITECTURE.md`, `AI_WORKFLOW.md`, `SUBMISSION.md` (with 3–5 min video outline), and placeholders `LIVE_URL.txt` and `VIDEO_URL.txt` | Kept `LIVE_URL.txt` and `VIDEO_URL.txt` as placeholders until Bibhu provides URLs; recorded only verified facts from tracker | Verified all 64 file paths in `SUBMISSION.md` exist (`Missing: 0`) with no secrets; cloned repo to a fresh temp folder and ran `npm ci`, `npm run seed`, `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build` (all passed). |
+| P1 | Antigravity | Added `Editor`/`Viewer` role selector to `ShareDialog`, switched `DocumentEditor` to read-only mode for `role === "viewer"` (no toolbar, no title input/rename, no save status/shortcuts), and extended `tests/access.test.ts` with a viewer RLS test | Reused existing `0001_init.sql` schema/policies (no schema changes; changing roles requires remove + re-share) | `npm run lint`, `npm run typecheck`, `npm test` (`2 passed`), `npm run build`, and viewer `PATCH` `403` + SSR read-only HTML checks passed. **Browser UI check in Chrome blocked** (`DevToolsActivePort` unavailable). |
 
 ## Blockers and known issues
-- Browser UI verification for **2.6**, **3.3**, and **4.1–4.3** (`generateJSON` with browser `DOMParser` inside `ImportDialog`) has **not** been run in Chrome yet because Chrome DevTools remote debugging (`DevToolsActivePort`) was unavailable earlier.
+- Browser UI verification for **2.6**, **3.3**, **4.1–4.3**, **5.2**, and **P1 Viewer role** has **not** been run in Chrome yet because Chrome DevTools remote debugging (`DevToolsActivePort`) is not enabled.
 - Task 1.5 live Vercel URL not yet recorded.
 
 ## Session handoff
-Last done: 5.1 & 5.3 verified (`npm test`, `lint`, `typecheck`, `build`, heartbeat 200) · Next step: browser UI walkthrough for 2.6/3.3/4.x/5.2 + Phase 6 documentation (`README.md`, `ARCHITECTURE.md`, `AI_WORKFLOW.md`, `SUBMISSION.md`)
+Last done: P1 Viewer role implemented and verified via `tests/access.test.ts` (`2 passed`) and SSR/API checks · Next step: check read-only viewer UI in browser and complete Phase 7 submission

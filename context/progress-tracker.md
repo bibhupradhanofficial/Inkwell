@@ -1,0 +1,68 @@
+# Progress tracker
+
+**Status:** Not started · **Time used:** 0 h of 6 h · **Current task:** 1.1
+**Live URL:** — · **Repository:** —
+
+Mark `[x]` only after the check in `ai-workflow-rules.md`.
+
+## Phase 1: foundation (45 min)
+- [ ] 1.1 Create the Next.js app, Tailwind tokens, fonts, `.env.example`
+- [ ] 1.2 Create the Supabase project and run the migration
+- [ ] 1.3 Seed script and three users; public sign-ups off
+- [ ] 1.4 Login, sign out, `proxy.ts`
+- [ ] 1.5 First Vercel deploy; login works on the live URL
+
+## Phase 2: documents (75 min)
+- [ ] 2.1 Document API with validation
+- [ ] 2.2 Dashboard with both tabs and empty states
+- [ ] 2.3 Editor and toolbar
+- [ ] 2.4 Rename, autosave, save status, conflict handling
+- [ ] 2.5 Delete with confirmation
+- [ ] 2.6 Check: all formatting survives refresh
+
+## Phase 3: sharing (45 min)
+- [ ] 3.1 Share API
+- [ ] 3.2 Share dialog and remove access
+- [ ] 3.3 Check: Alice → Bob works; Carol gets "not found"
+
+## Phase 4: import (45 min)
+- [ ] 4.1 `.txt` and `.md`
+- [ ] 4.2 `.docx`
+- [ ] 4.3 Type, size, empty and corrupt file errors
+
+## Phase 5: quality (45 min)
+- [ ] 5.1 Access-control test
+- [ ] 5.2 Loading and error states, keyboard check
+- [ ] 5.3 CI (lint, typecheck, build) and keep-alive workflow
+
+## Phase 6: documentation (60 min)
+- [ ] 6.1 `README.md`
+- [ ] 6.2 `ARCHITECTURE.md`
+- [ ] 6.3 `AI_WORKFLOW.md`
+- [ ] 6.4 `SUBMISSION.md` (working, incomplete, next 2–4 hours), `LIVE_URL.txt`, screenshots
+
+## Phase 7: submission (45 min)
+- [ ] 7.1 Live check in two browser profiles
+- [ ] 7.2 Record walkthrough; add `VIDEO_URL.txt`
+- [ ] 7.3 Drive folder without secrets or `node_modules`; links open in a private window
+
+## P1 (only if Phases 1–5 are done and time allows)
+- [ ] Viewer role
+
+## Decision log
+| Decision | Reason |
+|---|---|
+| Parse imports in the browser | No file storage needed |
+| Version check instead of real-time sync | Prevents silent overwrites within the timebox |
+| Access enforced with RLS | Holds even for direct API calls |
+| Signed-in users can read profiles | Simple share-by-email for an internal tool |
+
+## AI log
+| Task | Tool | What AI did | Changed or rejected | How verified |
+|---|---|---|---|---|
+
+## Blockers and known issues
+None yet.
+
+## Session handoff
+Last done: — · Next step: 1.1

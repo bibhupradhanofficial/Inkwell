@@ -34,6 +34,7 @@ type EditorToolbarProps = {
 export function EditorToolbar({ editor, disabled = false }: EditorToolbarProps) {
   const [styleMenuOpen, setStyleMenuOpen] = useState(false);
   const menuContainerRef = useRef<HTMLDivElement | null>(null);
+  const styleTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   const editorState = useEditorState({
     editor,
@@ -90,6 +91,31 @@ export function EditorToolbar({ editor, disabled = false }: EditorToolbarProps) 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setStyleMenuOpen(false);
+        styleTriggerRef.current?.focus();
+        return;
+      }
+
+      if (
+        (event.key === "ArrowDown" || event.key === "ArrowUp") &&
+        menuContainerRef.current
+      ) {
+        const items = Array.from(
+          menuContainerRef.current.querySelectorAll<HTMLButtonElement>(
+            '[role="menuitemradio"]'
+          )
+        );
+        if (items.length === 0) {
+          return;
+        }
+        event.preventDefault();
+        const currentIndex = items.findIndex(
+          (item) => item === document.activeElement
+        );
+        const nextIndex =
+          event.key === "ArrowDown"
+            ? (currentIndex + 1) % items.length
+            : (currentIndex - 1 + items.length) % items.length;
+        items[nextIndex]?.focus();
       }
     }
 
@@ -170,6 +196,7 @@ export function EditorToolbar({ editor, disabled = false }: EditorToolbarProps) 
 
         <div ref={menuContainerRef} className="relative">
           <button
+            ref={styleTriggerRef}
             type="button"
             disabled={disabled || !editor}
             onMouseDown={(e) => e.preventDefault()}

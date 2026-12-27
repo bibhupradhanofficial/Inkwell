@@ -241,12 +241,20 @@ export function DocumentsDashboard() {
       <div
         role="tablist"
         aria-label="Document lists"
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+            event.preventDefault();
+            setActiveTab((prev) => (prev === "owned" ? "shared" : "owned"));
+          }
+        }}
         className="mt-6 flex items-center gap-6 border-b border-border"
       >
         <button
+          id="tab-owned"
           type="button"
           role="tab"
           aria-selected={activeTab === "owned"}
+          aria-controls="documents-tabpanel"
           onClick={() => setActiveTab("owned")}
           className={
             activeTab === "owned"
@@ -257,9 +265,11 @@ export function DocumentsDashboard() {
           My documents ({owned.length})
         </button>
         <button
+          id="tab-shared"
           type="button"
           role="tab"
           aria-selected={activeTab === "shared"}
+          aria-controls="documents-tabpanel"
           onClick={() => setActiveTab("shared")}
           className={
             activeTab === "shared"
@@ -271,7 +281,13 @@ export function DocumentsDashboard() {
         </button>
       </div>
 
-      <section className="mt-6" aria-live="polite">
+      <section
+        id="documents-tabpanel"
+        role="tabpanel"
+        aria-labelledby={activeTab === "owned" ? "tab-owned" : "tab-shared"}
+        className="mt-6"
+        aria-live="polite"
+      >
         {isLoading ? (
           <div
             aria-label="Loading documents"

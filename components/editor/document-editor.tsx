@@ -394,7 +394,7 @@ export function DocumentEditor({
   return (
     <div className="min-h-screen bg-canvas">
       <header className="border-b border-border bg-surface">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
+        <div className="mx-auto flex min-h-14 max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:flex-nowrap sm:gap-3 sm:px-6 sm:py-0">
           <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
             <button
               type="button"
@@ -435,7 +435,7 @@ export function DocumentEditor({
                   e.currentTarget.blur();
                 }
               }}
-              className="h-9 min-w-0 flex-1 max-w-xs rounded-control border border-transparent bg-transparent px-2 text-sm font-medium text-ink transition-colors duration-150 hover:border-border focus:border-control-border focus:bg-surface"
+              className="h-9 min-w-[110px] flex-1 max-w-xs rounded-control border border-transparent bg-transparent px-2 text-sm font-medium text-ink transition-colors duration-150 hover:border-border focus:border-control-border focus:bg-surface"
             />
           </div>
 
@@ -463,9 +463,7 @@ export function DocumentEditor({
               ) : null}
             </div>
 
-            <div className="hidden sm:inline-flex">
-              <RoleBadge role={initialDocument.role} />
-            </div>
+            <RoleBadge role={initialDocument.role} />
 
             {isOwner ? (
               <>
@@ -473,14 +471,15 @@ export function DocumentEditor({
                   type="button"
                   onClick={() => setShareDialogOpen(true)}
                   aria-label="Share document"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-control border border-control-border bg-surface px-3 text-sm font-medium text-ink transition-colors duration-150 hover:bg-canvas"
+                  title="Share document"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-control border border-control-border bg-surface px-2.5 sm:px-3 text-sm font-medium text-ink transition-colors duration-150 hover:bg-canvas"
                 >
                   <Share2
                     className="h-[18px] w-[18px]"
                     strokeWidth={1.75}
                     aria-hidden="true"
                   />
-                  <span>Share</span>
+                  <span className="hidden sm:inline">Share</span>
                 </button>
                 <button
                   type="button"

@@ -1,15 +1,15 @@
 # Progress tracker
 
-**Status:** Not started · **Time used:** 0 h of 6 h · **Current task:** 1.1
+**Status:** In progress · **Time used:** 0.5 h of 6 h · **Current task:** 1.5
 **Live URL:** — · **Repository:** —
 
 Mark `[x]` only after the check in `ai-workflow-rules.md`.
 
 ## Phase 1: foundation (45 min)
-- [ ] 1.1 Create the Next.js app, Tailwind tokens, fonts, `.env.example`
-- [ ] 1.2 Create the Supabase project and run the migration
-- [ ] 1.3 Seed script and three users; public sign-ups off
-- [ ] 1.4 Login, sign out, `proxy.ts`
+- [x] 1.1 Create the Next.js app, Tailwind tokens, fonts, `.env.example`
+- [x] 1.2 Create the Supabase project and run the migration
+- [x] 1.3 Seed script and three users; public sign-ups off
+- [x] 1.4 Login, sign out, `proxy.ts`
 - [ ] 1.5 First Vercel deploy; login works on the live URL
 
 ## Phase 2: documents (75 min)
@@ -60,9 +60,13 @@ Mark `[x]` only after the check in `ai-workflow-rules.md`.
 ## AI log
 | Task | Tool | What AI did | Changed or rejected | How verified |
 |---|---|---|---|---|
+| 1.1 | Antigravity | Scaffolded Next.js 16.5.3 in temp dir, configured Tailwind v4 tokens, fonts, `.env.example`, `.gitignore` | Removed `cacheComponents: true` from `next.config.ts` to avoid prerender errors with dynamic `cookies()`; rejected `DESIGN.md` Geist tokens in favor of `ui-context.md` | `npm run typecheck`, `npm run lint`, `npm run build` |
+| 1.2 | Antigravity | Created `supabase/migrations/0001_init.sql` per `architecture-context.md` | None | Ran in Supabase SQL Editor (confirmed by Bibhu) |
+| 1.3 | Antigravity | Wrote idempotent `scripts/seed.ts` for alice, bob, carol | Used Node 23 native TypeScript stripping + `--env-file-if-exists=.env.local` instead of adding `tsx`/`dotenv` | Dry-checked env error; Bibhu ran seed locally |
+| 1.4 | Antigravity | Built `lib/supabase/{client,server,proxy}.ts`, `proxy.ts`, `/login` with demo fill buttons, `/documents` shell with sign out | Added `!.env.example` exception to `.gitignore` so `.env.example` stays committed | `npm run typecheck`, `npm run lint`, `npm run build`; login verified locally by Bibhu |
 
 ## Blockers and known issues
 None yet.
 
 ## Session handoff
-Last done: — · Next step: 1.1
+Last done: 1.4 · Next step: 1.5 (push to GitHub, deploy to Vercel, verify live URL)

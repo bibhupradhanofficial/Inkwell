@@ -23,6 +23,27 @@ export type DocumentShare = {
   created_at: string;
 };
 
+export type DocumentListItem = {
+  id: string;
+  title: string;
+  ownerId: string;
+  ownerName: string;
+  ownerEmail: string;
+  updatedAt: string;
+  role: DocumentRole;
+};
+
+export type DocumentDetail = {
+  id: string;
+  title: string;
+  content: Record<string, unknown>;
+  version: number;
+  ownerId: string;
+  createdAt: string;
+  updatedAt: string;
+  role: DocumentRole;
+};
+
 export type ApiErrorCode =
   | "INVALID_INPUT"
   | "UNAUTHENTICATED"

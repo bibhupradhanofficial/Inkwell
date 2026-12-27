@@ -1,6 +1,6 @@
 # Progress tracker
 
-**Status:** In progress · **Time used:** 0.5 h of 6 h · **Current task:** 1.5
+**Status:** In progress · **Time used:** 0.75 h of 6 h · **Current task:** 2.6
 **Live URL:** — · **Repository:** —
 
 Mark `[x]` only after the check in `ai-workflow-rules.md`.
@@ -64,9 +64,11 @@ Mark `[x]` only after the check in `ai-workflow-rules.md`.
 | 1.2 | Antigravity | Created `supabase/migrations/0001_init.sql` per `architecture-context.md` | None | Ran in Supabase SQL Editor (confirmed by Bibhu) |
 | 1.3 | Antigravity | Wrote idempotent `scripts/seed.ts` for alice, bob, carol | Used Node 23 native TypeScript stripping + `--env-file-if-exists=.env.local` instead of adding `tsx`/`dotenv` | Dry-checked env error; Bibhu ran seed locally |
 | 1.4 | Antigravity | Built `lib/supabase/{client,server,proxy}.ts`, `proxy.ts`, `/login` with demo fill buttons, `/documents` shell with sign out | Added `!.env.example` exception to `.gitignore` so `.env.example` stays committed | `npm run typecheck`, `npm run lint`, `npm run build`; login verified locally by Bibhu |
+| 2.1–2.5 | Antigravity | Implemented `/api/documents` and `/api/documents/[id]` with Zod + 409 conflict logic, dashboard tabs/states, Tiptap v3 editor + sticky toolbar (`useEditorState`, `immediatelyRender: false`), inline rename, serialized 1s autosave/Retry/conflict banner, and owner delete dialog | None | `npm run typecheck`, `npm run lint`, `npm run build`, signed-out `GET /api/documents` -> `401` JSON, signed-out `/documents` -> `307 /login`. **Browser UI checks (2.6) not yet run** (Chrome DevTools remote debugging unavailable). |
 
 ## Blockers and known issues
-None yet.
+- Browser verification for tasks 2.2–2.6 (all formatting persistence on refresh, 30 s continuous typing, two-tab 409 version conflict, offline Retry, in-app navigation save flush, and delete dialog) has **not** been run yet because Chrome remote debugging (`chrome://inspect/#remote-debugging` / `DevToolsActivePort`) is not enabled.
+- Task 1.5 live Vercel URL not yet recorded.
 
 ## Session handoff
-Last done: 1.4 · Next step: 1.5 (push to GitHub, deploy to Vercel, verify live URL)
+Last done: 2.1–2.5 implemented and built · Next step: enable Chrome remote debugging (or test manually in browser) to verify 2.6 before Phase 3

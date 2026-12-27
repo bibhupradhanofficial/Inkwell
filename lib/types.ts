@@ -23,6 +23,14 @@ export type DocumentShare = {
   created_at: string;
 };
 
+export type ShareListItem = {
+  userId: string;
+  email: string;
+  displayName: string;
+  role: "editor" | "viewer";
+  createdAt: string;
+};
+
 export type DocumentListItem = {
   id: string;
   title: string;

@@ -1,6 +1,6 @@
 # Progress tracker
 
-**Status:** In progress · **Time used:** 0.75 h of 6 h · **Current task:** 2.6
+**Status:** In progress · **Time used:** 1.0 h of 6 h · **Current task:** 3.3
 **Live URL:** — · **Repository:** —
 
 Mark `[x]` only after the check in `ai-workflow-rules.md`.
@@ -21,7 +21,7 @@ Mark `[x]` only after the check in `ai-workflow-rules.md`.
 - [ ] 2.6 Check: all formatting survives refresh
 
 ## Phase 3: sharing (45 min)
-- [ ] 3.1 Share API
+- [x] 3.1 Share API
 - [ ] 3.2 Share dialog and remove access
 - [ ] 3.3 Check: Alice → Bob works; Carol gets "not found"
 
@@ -65,10 +65,11 @@ Mark `[x]` only after the check in `ai-workflow-rules.md`.
 | 1.3 | Antigravity | Wrote idempotent `scripts/seed.ts` for alice, bob, carol | Used Node 23 native TypeScript stripping + `--env-file-if-exists=.env.local` instead of adding `tsx`/`dotenv` | Dry-checked env error; Bibhu ran seed locally |
 | 1.4 | Antigravity | Built `lib/supabase/{client,server,proxy}.ts`, `proxy.ts`, `/login` with demo fill buttons, `/documents` shell with sign out | Added `!.env.example` exception to `.gitignore` so `.env.example` stays committed | `npm run typecheck`, `npm run lint`, `npm run build`; login verified locally by Bibhu |
 | 2.1–2.5 | Antigravity | Implemented `/api/documents` and `/api/documents/[id]` with Zod + 409 conflict logic, dashboard tabs/states, Tiptap v3 editor + sticky toolbar (`useEditorState`, `immediatelyRender: false`), inline rename, serialized 1s autosave/Retry/conflict banner, and owner delete dialog | None | `npm run typecheck`, `npm run lint`, `npm run build`, signed-out `GET /api/documents` -> `401` JSON, signed-out `/documents` -> `307 /login`. **Browser UI checks (2.6) not yet run** (Chrome DevTools remote debugging unavailable). |
+| 3.1–3.2 | Antigravity | Implemented `GET/POST /api/documents/[id]/shares` and `DELETE /api/documents/[id]/shares/[userId]` (`USER_NOT_FOUND`, self-share `400`, `ALREADY_SHARED`, owner-only `403`, missing/no-access `404`), owner-only `ShareDialog` with loading/empty/error/remove states, and re-ran `npm run seed` twice after `0001_init.sql` | Fixed `ShareDialog` mount reset so React 19 lint rule `set-state-in-effect` passes cleanly; added `Leave without saving?` confirm on Back when save fails (e.g. after access removal) | `npm run typecheck`, `npm run lint`, `npm run build`, `npm run seed` (2x), and 13 multi-user HTTP/SSR checks across Alice, Bob, and Carol (`201`, `404`, `400`, `409`, `403`, `204`, post-removal `404`). **Two-browser-profile UI check (3.3) not yet run.** |
 
 ## Blockers and known issues
-- Browser verification for tasks 2.2–2.6 (all formatting persistence on refresh, 30 s continuous typing, two-tab 409 version conflict, offline Retry, in-app navigation save flush, and delete dialog) has **not** been run yet because Chrome remote debugging (`chrome://inspect/#remote-debugging` / `DevToolsActivePort`) is not enabled.
+- Browser UI verification for **2.6** (formatting persistence on refresh, 30 s continuous typing, two-tab conflict, offline Retry) and **3.3** (two browser profiles sharing/editing/removal UI) has **not** been run in Chrome yet because Chrome DevTools remote debugging (`DevToolsActivePort`) was unavailable earlier. (All API/SSR multi-user checks passed via real `@supabase/ssr` sessions.)
 - Task 1.5 live Vercel URL not yet recorded.
 
 ## Session handoff
-Last done: 2.1–2.5 implemented and built · Next step: enable Chrome remote debugging (or test manually in browser) to verify 2.6 before Phase 3
+Last done: 3.1 verified, 3.2 implemented and built · Next step: verify 2.6 & 3.3 in two browser profiles, or proceed to Phase 4 import

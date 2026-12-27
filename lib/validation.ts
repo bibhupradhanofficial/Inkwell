@@ -12,6 +12,19 @@ export const DEFAULT_DOCUMENT_CONTENT: Record<string, unknown> = {
 
 export const documentIdSchema = z.string().uuid("Invalid document id.");
 
+export const userIdSchema = z.string().uuid("Invalid user id.");
+
+export const createShareSchema = z.object({
+  email: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .email("Enter a valid email address."),
+  role: z.enum(["editor", "viewer"]).optional().default("editor"),
+});
+
+export type CreateShareInput = z.infer<typeof createShareSchema>;
+
 export const titleSchema = z
   .string()
   .trim()

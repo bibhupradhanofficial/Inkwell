@@ -9,6 +9,7 @@ import {
   ChevronLeft,
   Loader2,
   RefreshCw,
+  Share2,
   Trash2,
 } from "lucide-react";
 import { editorExtensions } from "@/lib/editor/extensions";
@@ -19,6 +20,7 @@ import { RoleBadge } from "@/components/ui/role-badge";
 import { SignOutButton } from "@/components/ui/sign-out-button";
 import { ConfirmDeleteDialog } from "@/components/ui/confirm-delete-dialog";
 import { EditorToolbar } from "@/components/editor/editor-toolbar";
+import { ShareDialog } from "@/components/sharing/share-dialog";
 
 type SaveStatus = "saved" | "unsaved" | "saving" | "error" | "conflict";
 
@@ -43,6 +45,7 @@ export function DocumentEditor({
   const [isNavigatingAway, setIsNavigatingAway] = useState(false);
 
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [shareDialogOpen, setShareDialogOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
 
@@ -341,6 +344,14 @@ export function DocumentEditor({
 
     if (saved) {
       router.push("/documents");
+      return;
+    }
+
+    const shouldLeave = window.confirm(
+      "Your latest changes couldn't be saved. Leave without saving?"
+    );
+    if (shouldLeave) {
+      router.push("/documents");
     }
   }
 
@@ -457,23 +468,38 @@ export function DocumentEditor({
             </div>
 
             {isOwner ? (
-              <button
-                type="button"
-                onClick={() => {
-                  setDeleteError(null);
-                  setDeleteDialogOpen(true);
-                }}
-                aria-label="Delete document"
-                title="Delete document"
-                className="inline-flex h-9 items-center gap-1.5 rounded-control border border-control-border bg-surface px-2.5 text-sm font-medium text-danger transition-colors duration-150 hover:bg-canvas"
-              >
-                <Trash2
-                  className="h-[18px] w-[18px]"
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
-                <span className="hidden md:inline">Delete</span>
-              </button>
+              <>
+                <button
+                  type="button"
+                  onClick={() => setShareDialogOpen(true)}
+                  aria-label="Share document"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-control border border-control-border bg-surface px-3 text-sm font-medium text-ink transition-colors duration-150 hover:bg-canvas"
+                >
+                  <Share2
+                    className="h-[18px] w-[18px]"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span>Share</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDeleteError(null);
+                    setDeleteDialogOpen(true);
+                  }}
+                  aria-label="Delete document"
+                  title="Delete document"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-control border border-control-border bg-surface px-2.5 text-sm font-medium text-danger transition-colors duration-150 hover:bg-canvas"
+                >
+                  <Trash2
+                    className="h-[18px] w-[18px]"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span className="hidden md:inline">Delete</span>
+                </button>
+              </>
             ) : null}
 
             <span className="hidden text-sm text-muted lg:inline">
@@ -571,6 +597,15 @@ export function DocumentEditor({
         }}
         onConfirm={() => void handleConfirmDelete()}
       />
+
+      {isOwner && shareDialogOpen ? (
+        <ShareDialog
+          isOpen={shareDialogOpen}
+          documentId={initialDocument.id}
+          documentTitle={normalizeDocumentTitle(title)}
+          onClose={() => setShareDialogOpen(false)}
+        />
+      ) : null}
     </div>
   );
 }

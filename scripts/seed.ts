@@ -95,6 +95,14 @@ async function seed() {
     );
 
     if (profileError) {
+      if (
+        profileError.code === "PGRST205" ||
+        profileError.message.includes("public.profiles")
+      ) {
+        throw new Error(
+          "Database tables are missing. Run supabase/migrations/0001_init.sql in the Supabase SQL Editor first, then re-run npm run seed."
+        );
+      }
       throw new Error(
         `Failed to sync profile for ${email}: ${profileError.message}`
       );

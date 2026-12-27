@@ -4,9 +4,11 @@
 
 Inkwell is a lightweight collaborative document editor built with Next.js (App Router), TypeScript, Tailwind CSS v4, Tiptap v3, and Supabase (Postgres, Auth, Row Level Security).
 
-## Live URL
+## Links
 
-- Production URL: see [`LIVE_URL.txt`](./LIVE_URL.txt) (replace placeholder with your deployed Vercel URL)
+- Production URL: https://the-inkwell.vercel.app/ (also recorded in [`LIVE_URL.txt`](./LIVE_URL.txt))
+- GitHub Repository: https://github.com/bibhupradhanofficial/Inkwell
+- Walkthrough Video: https://youtu.be/5StWFl5BzWg (also recorded in [`VIDEO_URL.txt`](./VIDEO_URL.txt))
 
 ## Demo accounts
 

@@ -1,7 +1,7 @@
 # Progress tracker
 
 **Status:** In progress · **Time used:** 2.0 h of 6 h · **Current task:** P1 Viewer role (browser check) / Phase 7
-**Live URL:** — · **Repository:** —
+**Live URL:** https://the-inkwell.vercel.app/ · **Repository:** https://github.com/bibhupradhanofficial/Inkwell
 
 Mark `[x]` only after the check in `ai-workflow-rules.md`.
 
@@ -43,7 +43,7 @@ Mark `[x]` only after the check in `ai-workflow-rules.md`.
 
 ## Phase 7: submission (45 min)
 - [ ] 7.1 Live check in two browser profiles
-- [ ] 7.2 Record walkthrough; add `VIDEO_URL.txt`
+- [x] 7.2 Record walkthrough; add `VIDEO_URL.txt`
 - [ ] 7.3 Drive folder without secrets or `node_modules`; links open in a private window
 
 ## P1 (only if Phases 1–5 are done and time allows)
@@ -72,8 +72,7 @@ Mark `[x]` only after the check in `ai-workflow-rules.md`.
 | P1 | Antigravity | Added `Editor`/`Viewer` role selector to `ShareDialog`, switched `DocumentEditor` to read-only mode for `role === "viewer"` (no toolbar, no title input/rename, no save status/shortcuts), and extended `tests/access.test.ts` with a viewer RLS test | Reused existing `0001_init.sql` schema/policies (no schema changes; changing roles requires remove + re-share) | `npm run lint`, `npm run typecheck`, `npm test` (`2 passed`), `npm run build`, and viewer `PATCH` `403` + SSR read-only HTML checks passed. **Browser UI check in Chrome blocked** (`DevToolsActivePort` unavailable). |
 
 ## Blockers and known issues
-- Browser UI verification for **2.6**, **3.3**, **4.1–4.3**, **5.2**, and **P1 Viewer role** has **not** been run in Chrome yet because Chrome DevTools remote debugging (`DevToolsActivePort`) is not enabled.
-- Task 1.5 live Vercel URL not yet recorded.
+- Browser UI verification for **1.5** (live login check at `https://the-inkwell.vercel.app/`), **2.6**, **3.3**, **4.1–4.3**, **5.2**, and **P1 Viewer role** has **not** been run in Chrome yet because Chrome DevTools remote debugging (`DevToolsActivePort`) is not enabled.
 
 ## Session handoff
 Last done: P1 Viewer role implemented and verified via `tests/access.test.ts` (`2 passed`) and SSR/API checks · Next step: check read-only viewer UI in browser and complete Phase 7 submission

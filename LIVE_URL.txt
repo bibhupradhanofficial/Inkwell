@@ -1,1 +1,1 @@
-https://your-vercel-app.vercel.app
+https://the-inkwell.vercel.app/
